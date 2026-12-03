@@ -1,6 +1,18 @@
-# Lesson 3 — Jira: A Day in My Shoes
+# Agile Sprint Planning in Jira Cloud — "A Day in My Shoes"
 
-## Evidence table
+## Overview
+
+I set up a Scrum space in Jira Cloud and broke one full weekday of my life into an Agile work hierarchy: one epic, six user stories and 24 tasks, each with a story point estimate and a written definition of done. The goal was to practice the same skills used to plan engineering work: decomposing a large goal into small, estimable pieces and estimating effort consistently.
+
+**Skills demonstrated**
+
+- Jira Cloud administration: team-managed Scrum space, estimation and sprint features, workflow statuses
+- Agile planning: epic → story → task hierarchy, user stories in "As a… I… so that…" form
+- Relative estimation with story points on a consistent 1 / 2 / 3 / 5 scale
+- Writing acceptance criteria ("Done when…") for every work item
+- Jira Cloud REST API (`/rest/api/3/issue`) for bulk work item creation
+
+## Work breakdown
 
 | Key | Type | Summary | Story points |
 |-----|------|---------|--------------|
@@ -38,7 +50,19 @@
 
 - **Space name and key:** `SEIR-Saga_ClaudeFergile` / `SSC`
 - **Total story points of all stories and tasks:** 59 (stories: 17, tasks: 42) across 1 epic, 6 stories and 24 tasks
-- **Your biggest task, and why you estimated it that way:** My biggest task is SSC-18, answering help desk calls and tickets, at 5 points. It fills most of my 9:30 AM to 6:00 PM shift, and every call is different, so it takes constant focus and problem-solving instead of following a routine. I gave it the highest value on my scale because nothing else in my day matches it for effort or unpredictability.
+
+## Estimation approach
+
+Story points measure relative effort, not time. I used one scale across the whole space:
+
+| Points | Meaning | Examples |
+|--------|---------|----------|
+| 1 | Quick, routine | Brushing teeth, getting dressed, clocking in |
+| 2 | Some time or focus | Meals, the 20-minute commute, lunch break |
+| 3 | A focused block of effort | Meditation sessions, study session, creating user accounts |
+| 5 | The day's largest effort | Answering help desk calls and tickets |
+
+**Largest item:** SSC-18, answering help desk calls and tickets, at 5 points. It fills most of my 9:30 AM to 6:00 PM shift, and every call is different, so it takes constant focus and problem-solving instead of following a routine. I gave it the highest value on my scale because nothing else in my day matches it for effort or unpredictability.
 
 ## Screenshots
 
