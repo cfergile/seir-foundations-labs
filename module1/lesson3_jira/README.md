@@ -64,6 +64,20 @@ Story points measure relative effort, not time. I used one scale across the whol
 
 **Largest item:** SSC-18, answering help desk calls and tickets, at 5 points. It fills most of my 9:30 AM to 6:00 PM shift, and every call is different, so it takes constant focus and problem-solving instead of following a routine. I gave it the highest value on my scale because nothing else in my day matches it for effort or unpredictability.
 
+## Incident automation: EC2 → Jira → Slack
+
+I also connected a Python incident pipeline on an AWS EC2 instance to Jira Cloud and Slack. When an agent reports a problem, `incident.py` creates a Jira ticket through the REST API, then posts a Slack alert linking to that ticket. A SQLite state database keyed on a stable incident ID prevents duplicate tickets and duplicate alerts. Secrets (Jira API token, Slack webhook) live only in a `chmod 600` `.env` file on the server and appear nowhere in this repo or its screenshots. Full write-up: [`lesson3_notes.md`](lesson3_notes.md).
+
+| Item | Evidence | Screenshot |
+|------|----------|------------|
+| BAM_5.2 | `jira.py --verify` connects to the BAI project from EC2 | `screenshots/BAM_5.2.jpg` |
+| BAM_5.3 | `incident.py --test` creates BAI-3 and sends the Slack alert | `screenshots/BAM_5.3.jpg` |
+| BAM_5.4 | Slack `#balerica-alerts` alert with a working link to BAI-3 | `screenshots/BAM_5.4.jpg` |
+| BAM_5.5 | BAI-3 in the Balerica AI Incident Management project | `screenshots/BAM_5.5.jpg` |
+| BAM_5.6 | Same incident ID run twice returns the same ticket (BAI-4), no duplicate | `screenshots/BAM_5.6.jpg` |
+
+**Skills demonstrated:** AWS EC2, Python virtual environments, Jira Cloud REST API, Slack Incoming Webhooks, idempotent incident handling with SQLite, secret handling, AMI backups.
+
 ## Screenshots
 
 | File | Shows |
